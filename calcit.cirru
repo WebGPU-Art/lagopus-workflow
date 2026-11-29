@@ -34,10 +34,11 @@
           :schema $ quote EnumDef
         'comp-container $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn comp-container (tab)
-            group nil (memo-object comp-tabs)
+            group ({}) (memo-object comp-tabs)
               match tab
                 (:cube) (comp-cube)
-                (:todo) (group nil)
+                (:todo)
+                  group $ {}
           :examples $ []
           :schema $ quote $ Fn SceneTab (-> JsObject) (:features :io :state)
         'comp-cube $ %{} 'CodeEntry (:doc |)
@@ -59,7 +60,7 @@
           :schema $ quote $ Fn (-> JsObject) (:features :io)
         'comp-tabs $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn comp-tabs ()
-            group nil
+            group ({})
               comp-button
                 {}
                   :position $ v3 0 200 0
