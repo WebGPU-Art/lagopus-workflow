@@ -33,6 +33,7 @@ jobs:
         with:
           tools: calcit,caps
           caps-version: "0.1.2"
+          deps-file: deps.cirru
       - name: Install immutable dependencies
         run: |
           set -euo pipefail
