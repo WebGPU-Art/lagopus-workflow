@@ -118,8 +118,8 @@
           :schema $ quote $ Fn app.comp.container/SceneTab (-> Unit) (:features :io :state)
         'main! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn main! ()
-            if dev? $ load-console-formatter!
-            js-await $ gpu/initialize-device!
+            if dev? $ calcit.js/load-console-formatter!
+            calcit.js/js-await $ gpu/initialize-device!
             runtime/initialize-textures!
             reset-clear-color! $ .unwrap-or bg-color $ lagopus.config/ClearColor :rgba 0.18 0.2 0.36 1
             render-app!

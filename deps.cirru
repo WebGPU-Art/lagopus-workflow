@@ -1,5 +1,5 @@
 
-{} (:calcit-version |0.60.1)
+{} (:calcit-version |0.61.0)
   :version |0.0.1
   :dependencies $ {} (|WebGPU-Art/lagopus |0.5.24)
     |calcit-lang/memof |0.0.61
