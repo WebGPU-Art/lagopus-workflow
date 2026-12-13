@@ -43,21 +43,22 @@
           :schema $ quote $ Fn SceneTab (-> JsObject) (:features :io :state)
         'comp-cube $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn comp-cube ()
-            object $ {} (:shader cube-wgsl)
-              :topology $ do :line-strip :triangle-list
-              :attrs-list $ [] $ {} (:field :position) (:format |float32x3)
-              :data $ []
-                {} $ :position $ [] 0 0 0
-                {} $ :position $ [] 0 100 0
-                {} $ :position $ [] 0 100 100
-                {} $ :position $ [] 0 0 100
-                {} $ :position $ [] 100 0 0
-                {} $ :position $ [] 100 100 0
-                {} $ :position $ [] 100 100 100
-                {} $ :position $ [] 100 0 100
-              :indices $ [] ([] 0 1 2 0 2 3) ([] 0 1 5 0 4 5) ([] 1 2 6 1 6 5) ([] 2 3 6 3 6 7) ([] 0 3 4 3 4 7) ([] 4 5 6 4 6 7)
+            object $ {}
+              :shader $ lagopus.alias/opt $ decode-map-as cube-wgsl (quote String)
+              :topology $ lagopus.alias/opt $ do :line-strip :triangle-list
+              :attrs-list $ lagopus.alias/opt $ [] (lagopus.alias/AttrShorthand :float32x3 :position)
+              :data $ lagopus.alias/opt $ []
+                lagopus.alias/VertexRow :v1 $ v3 0 0 0
+                lagopus.alias/VertexRow :v1 $ v3 0 100 0
+                lagopus.alias/VertexRow :v1 $ v3 0 100 100
+                lagopus.alias/VertexRow :v1 $ v3 0 0 100
+                lagopus.alias/VertexRow :v1 $ v3 100 0 0
+                lagopus.alias/VertexRow :v1 $ v3 100 100 0
+                lagopus.alias/VertexRow :v1 $ v3 100 100 100
+                lagopus.alias/VertexRow :v1 $ v3 100 0 100
+              :indices $ lagopus.alias/opt $ [] ([] 0 1 2 0 2 3) ([] 0 1 5 0 4 5) ([] 1 2 6 1 6 5) ([] 2 3 6 3 6 7) ([] 0 3 4 3 4 7) ([] 4 5 6 4 6 7)
           :examples $ []
-          :schema $ quote $ Fn (-> JsObject) (:features :io)
+          :schema $ quote $ Fn (-> JsObject) (:features :io :js-ffi)
         'comp-tabs $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn comp-tabs ()
             group ({})
