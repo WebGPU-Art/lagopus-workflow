@@ -113,7 +113,7 @@
         'dispatch! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn dispatch! (tab)
             if dev? $ println tab
-            when (not= tab @*store) (reset! *store tab)
+            when (not= tab @*store) (reset! *store tab) (render-app!)
             , &unit
           :examples $ []
           :schema $ quote $ Fn app.comp.container/SceneTab (-> Unit) (:features :io :state)
@@ -128,7 +128,6 @@
             runtime/register-shader-result! handle-compilation
             browser/set-resize-handler! resize!
             runtime/reset-canvas! canvas
-            add-watch! *store :change store-changed!
             runtime/setup-mouse! canvas
             runtime/paint!
             , &unit
@@ -137,7 +136,7 @@
         'reload! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn reload! ()
             if (js-nullish? build-errors)
-              do (reset-memof1-caches!) (render-app!) (remove-watch! *store :change) (add-watch! *store :change store-changed!) (println |Reloaded.) (show-status! |ok~ |OK)
+              do (reset-memof1-caches!) (render-app!) (println |Reloaded.) (show-status! |ok~ |OK)
               show-status! |error $ app.browser/error-text build-errors
           :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
@@ -151,10 +150,6 @@
           :code $ quote $ defn resize! (_event) (runtime/reset-canvas! canvas) (runtime/initialize-textures!) (runtime/paint!)
           :examples $ []
           :schema $ quote $ Fn JsObject (-> Unit)
-        'store-changed! $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn store-changed! (_next _previous) (render-app!)
-          :examples $ []
-          :schema $ quote $ Fn app.comp.container/SceneTab app.comp.container/SceneTab (-> Unit) (:features :io :state)
       :ns $ %{} 'NsEntry (:doc |)
         :code $ quote $ ns app.main
           :require
