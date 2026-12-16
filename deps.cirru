@@ -1,6 +1,6 @@
 
-{} (:calcit-version |0.63.0)
+{} (:calcit-version |0.64.2)
   :version |0.0.1
-  :dependencies $ {} (|WebGPU-Art/lagopus |0.5.31)
-    |calcit-lang/memof |0.0.67
-    |calcit-lang/quaternion |0.2.43
+  :dependencies $ {} (|WebGPU-Art/lagopus |0.5.32)
+    |calcit-lang/memof |0.0.68
+    |calcit-lang/quaternion |0.2.44
