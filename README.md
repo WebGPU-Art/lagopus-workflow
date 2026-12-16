@@ -20,7 +20,7 @@ https://github.com/Triadica/lagopus-workflow
 caps --strict --ci
 corepack yarn install --immutable
 caps verify --toolchain
-calcit --check-only --all-defs --warn-dyn-method
+calcit --check-only --all-defs
 calcit fix --workflow strict --verify
 corepack yarn dev
 ```
