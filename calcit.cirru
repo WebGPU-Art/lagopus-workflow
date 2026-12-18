@@ -68,7 +68,7 @@
                   :color $ [] 0.3 0.9 0.2 1
                   :size 20
                 fn (e d!)
-                  hint-fn $ Fn JsObject
+                  fn-type $ Fn JsObject
                     Fn SceneTab $ -> Unit
                     -> Unit
                   d! $ SceneTab :cube
@@ -78,7 +78,7 @@
                   :color $ [] 0.8 0.3 1 1
                   :size 20
                 fn (e d!)
-                  hint-fn $ Fn JsObject
+                  fn-type $ Fn JsObject
                     Fn SceneTab $ -> Unit
                     -> Unit
                   d! $ SceneTab :todo
